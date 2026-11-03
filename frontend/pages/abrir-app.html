@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar contraseña | MercadoClick</title>
+</head>
+
+<body>
+    <h2>Recuperación de contraseña</h2>
+    <p id="mensaje">Intentando abrir MercadoClick...</p>
+
+    <a id="enlaceWeb" href="#">
+        Continuar desde la página web
+    </a>
+
+    <script>
+        const parametros = new URLSearchParams(window.location.search);
+        const token = parametros.get("token");
+
+        const mensaje = document.getElementById("mensaje");
+        const enlaceWeb = document.getElementById("enlaceWeb");
+
+        if (!token) {
+            mensaje.textContent = "El enlace de recuperación no es válido.";
+            enlaceWeb.style.display = "none";
+        } else {
+            enlaceWeb.href = `/pages/restablecer.html?token=${encodeURIComponent(token)}`;
+
+            window.location.href = `mercadoclick://recuperar?token=${encodeURIComponent(token)}`;
+
+            setTimeout(() => {
+                mensaje.textContent =
+                    "Si la aplicación no se abrió, puedes continuar desde la página web.";
+            }, 2000);
+        }
+    </script>
+</body>
+
+</html>

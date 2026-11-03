@@ -152,8 +152,7 @@ const solicitarRecuperacion = async (req, res) => {
 
         const urlBase = process.env.APP_URL || "http://localhost:3000";
 
-        const enlace =
-            `${urlBase}/pages/restablecer.html?token=${token}`;
+        const enlace = `${urlBase}/pages/abrir-app.html?token=${token}`;
 
         await enviarCorreoRecuperacion(correo, enlace);
 

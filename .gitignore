@@ -1,2 +1,21 @@
+# Dependencias de Node.js
 node_modules/
+
+# Variables de entorno
 .env
+.env.*
+
+# Reportes de pruebas y cobertura
+coverage/
+**/coverage/
+
+# Flutter y Dart
+mobile/.dart_tool/
+mobile/.packages
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/android/local.properties
+
+# Archivos temporales
+*.log

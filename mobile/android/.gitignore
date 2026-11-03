@@ -1,0 +1,10 @@
+/.gradle
+/captures/
+/local.properties
+GeneratedPluginRegistrant.java
+.cxx/
+
+# Archivos de firma: nunca subir al repositorio
+key.properties
+**/*.keystore
+**/*.jks
