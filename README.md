@@ -1,71 +1,121 @@
 # MercadoClick
 
-Tienda virtual desarrollada con **Node.js, Express y MySQL**. Incluye catálogo de productos, registro e inicio de sesión, carrito con checkout, historial de pedidos, reseñas, recuperación de contraseña por correo y un panel de administración.
+**MercadoClick** es una tienda virtual que permite consultar productos, gestionar un carrito de compras y administrar usuarios y productos. El proyecto cuenta con una aplicación web y una aplicación móvil desarrollada con Flutter, ambas conectadas a un backend construido con Node.js, Express y MySQL.
+
+Incluye catálogo de productos, búsqueda y filtros por categorías, registro e inicio de sesión, carrito de compras, historial de pedidos, reseñas, recuperación de contraseña por correo electrónico y un panel de administración.
 
 ## Tecnologías
 
-- **Backend:** Node.js, Express 5, MySQL (mysql2)
-- **Seguridad:** JWT, bcrypt, límite de peticiones (express-rate-limit)
-- **Correo:** Nodemailer
-- **Pruebas:** Jest
-- **Frontend:** HTML, CSS y JavaScript
+- **Backend:** Node.js, Express 5.
+- **Base de datos:** MySQL 8, mysql2.
+- **Seguridad:** JWT, bcrypt y express-rate-limit.
+- **Correo electrónico:** Nodemailer.
+- **Frontend web:** HTML, CSS y JavaScript.
+- **Aplicación móvil:** Flutter y Dart.
+- **Almacenamiento local móvil:** Shared Preferences.
+- **Pruebas:** Jest y Flutter Test.
+
+## Funcionalidades principales
+
+### Aplicación web
+- Catálogo y consulta de productos.
+- Registro e inicio de sesión.
+- Carrito de compras y checkout.
+- Historial y gestión de pedidos.
+- Publicación y consulta de reseñas.
+- Recuperación de contraseña por correo electrónico.
+- Panel de administración para gestionar productos y pedidos.
+
+### Aplicación móvil
+- Visualización del catálogo de productos.
+- Búsqueda y filtrado por categorías.
+- Carrito de compras con gestión de cantidades.
+- Persistencia del carrito.
+- Registro e inicio de sesión.
+- Consulta del perfil de usuario.
+- Recuperación y restablecimiento de contraseña.
 
 ## Estructura del proyecto
 
-```
+```text
 MercadoClick/
 ├── backend/
-│   ├── config/         Conexión a la base de datos
-│   ├── controllers/    Lógica de cada módulo
-│   ├── middleware/     Autenticación, rol admin y límite de peticiones
-│   ├── routes/         Definición de endpoints
-│   ├── services/       Envío de correos
-│   ├── test/           Pruebas unitarias
-│   ├── utils/          Funciones auxiliares (paginación)
-│   ├── app.js          Configuración de la aplicación Express
-│   └── server.js       Arranque del servidor
+│   ├── config/          Conexión a la base de datos
+│   ├── controllers/     Lógica de los módulos
+│   ├── middleware/      Autenticación y validaciones
+│   ├── routes/          Rutas de la API
+│   ├── services/        Servicios de correo
+│   ├── test/            Pruebas del backend
+│   ├── utils/           Funciones auxiliares
+│   ├── app.js           Configuración de Express
+│   └── server.js        Inicio del servidor
+│
 ├── database/
-│   └── schema.sql      Esquema de la base de datos
-└── frontend/           Interfaz web (HTML, CSS, JS)
+│   └── schema.sql       Esquema de la base de datos
+│
+├── frontend/
+│   └── pages/           Interfaz web
+│
+└── mobile/
+    ├── android/         Configuración de Android
+    ├── assets/          Imágenes y recursos
+    ├── lib/
+    │   ├── constants/   Constantes de la aplicación
+    │   ├── models/      Modelos de datos
+    │   └── services/    Servicios de comunicación
+    ├── test/            Pruebas automatizadas
+    └── pubspec.yaml     Dependencias de Flutter
 ```
 
 ## Requisitos
 
-- Node.js 18.11 o superior
-- MySQL 8 o superior
-- Una cuenta de Gmail con clave de aplicación (solo para la recuperación de contraseña)
+- Node.js 18.11 o superior.
+- MySQL 8 o superior.
+- Flutter SDK.
+- Android Studio o un emulador Android.
+- Una cuenta de Gmail con clave de aplicación para la recuperación de contraseña.
 
-## Instalación
+## Instalación y configuración
 
-1. Clona el repositorio:
+### 1. Clonar el repositorio
 
 ```bash
 git clone https://github.com/ddanii-dev/MercadoClick.git
 cd MercadoClick
 ```
 
-2. Crea la base de datos importando el esquema:
+### 2. Configurar la base de datos
+
+Importar el esquema de la base de datos:
 
 ```bash
 mysql -u TU_USUARIO -p < database/schema.sql
 ```
 
-3. Instala las dependencias del backend:
+### 3. Configurar el backend
+
+Instalar las dependencias:
 
 ```bash
 cd backend
 npm install
 ```
 
-4. Crea tu archivo de variables de entorno a partir del ejemplo:
+Crear el archivo `.env` a partir del ejemplo:
 
 ```bash
 copy .env.example .env
 ```
 
-En Linux o Mac usa `cp .env.example .env`. Luego abre `.env` y completa tus datos:
+En Linux o Mac:
 
+```bash
+cp .env.example .env
 ```
+
+Completar las variables de entorno:
+
+```env
 PORT=3000
 APP_URL=http://localhost:3000
 
@@ -81,89 +131,137 @@ EMAIL_USER=tu_correo
 EMAIL_PASSWORD=tu_clave_de_aplicacion
 ```
 
-> El archivo `.env` contiene datos privados y no se sube al repositorio.
+> El archivo `.env` contiene información privada y no debe subirse al repositorio.
 
-## Ejecución
+### 4. Ejecutar el backend
+
+Desde la carpeta `backend`:
 
 ```bash
 npm start
 ```
 
-Para desarrollo, con reinicio automático al guardar cambios:
+Para desarrollo:
 
 ```bash
 npm run dev
 ```
 
-La aplicación queda disponible en http://localhost:3000.
+El servidor estará disponible en:
+
+```text
+http://localhost:3000
+```
+
+### 5. Ejecutar la aplicación móvil
+
+Desde la raíz del proyecto:
+
+```bash
+cd mobile
+flutter pub get
+flutter run
+```
+
+Es necesario tener un emulador Android iniciado o un dispositivo conectado.
+
+**Importante:** Para utilizar la aplicación móvil con el emulador Android, el backend debe estar ejecutándose. Desde el emulador, `localhost` no apunta al computador, por lo que se debe utilizar `10.0.2.2` para acceder al servidor local.
 
 ## Pruebas
+
+### Backend
+
+Desde la carpeta `backend`:
 
 ```bash
 npm test
 ```
 
-Para ver el reporte de cobertura:
+Para generar el reporte de cobertura:
 
 ```bash
 npm run test:coverage
 ```
 
+### Aplicación móvil
+
+Desde la carpeta `mobile`:
+
+```bash
+flutter test
+```
+
+Para analizar el código:
+
+```bash
+flutter analyze
+```
+
 ## Rol de administrador
 
-Los usuarios se registran como `cliente`. Para convertir una cuenta en administrador, cambia su rol directamente en la base de datos:
+Los usuarios se registran inicialmente con el rol `cliente`.
+
+Para asignar el rol de administrador a una cuenta, se puede ejecutar la siguiente consulta en MySQL:
 
 ```sql
-UPDATE usuarios SET rol = 'admin' WHERE correo = 'tu_correo@ejemplo.com';
+UPDATE usuarios
+SET rol = 'admin'
+WHERE correo = 'tu_correo@ejemplo.com';
 ```
 
 ## Endpoints de la API
 
-Las rutas protegidas requieren la cabecera `Authorization: Bearer <token>`, que se obtiene al iniciar sesión.
+Las rutas protegidas requieren la cabecera:
+
+```text
+Authorization: Bearer <token>
+```
+
+El token se obtiene al iniciar sesión.
 
 ### Autenticación
 
 | Método | Ruta | Descripción | Acceso |
 |---|---|---|---|
-| POST | `/api/auth/registro` | Registrar un usuario | Público |
+| POST | `/api/auth/registro` | Registrar usuario | Público |
 | POST | `/api/auth/login` | Iniciar sesión | Público |
-| POST | `/api/auth/recuperar` | Solicitar recuperación de contraseña | Público |
-| POST | `/api/auth/restablecer` | Definir una nueva contraseña con el token | Público |
+| POST | `/api/auth/recuperar` | Solicitar recuperación | Público |
+| POST | `/api/auth/restablecer` | Restablecer contraseña | Público |
 
 ### Productos
 
 | Método | Ruta | Descripción | Acceso |
 |---|---|---|---|
 | GET | `/api/productos` | Listar productos activos | Público |
-| GET | `/api/productos/admin/todos` | Listar todos, incluidos inactivos | Admin |
-| GET | `/api/productos/:id` | Ver un producto | Público |
-| POST | `/api/productos` | Crear un producto | Admin |
-| PUT | `/api/productos/:id` | Actualizar un producto | Admin |
-| DELETE | `/api/productos/:id` | Desactivar un producto | Admin |
+| GET | `/api/productos/admin/todos` | Listar todos los productos | Admin |
+| GET | `/api/productos/:id` | Consultar producto | Público |
+| POST | `/api/productos` | Crear producto | Admin |
+| PUT | `/api/productos/:id` | Actualizar producto | Admin |
+| DELETE | `/api/productos/:id` | Desactivar producto | Admin |
 
-Parámetros opcionales del listado: `pagina`, `limite`, `categoria` y `buscar`.
+Parámetros opcionales: `pagina`, `limite`, `categoria` y `buscar`.
 
 ### Pedidos
 
 | Método | Ruta | Descripción | Acceso |
 |---|---|---|---|
-| POST | `/api/pedidos` | Crear un pedido | Cliente |
-| GET | `/api/pedidos/mios` | Ver mis pedidos | Cliente |
-| GET | `/api/pedidos` | Listar todos los pedidos (filtro `estado`) | Admin |
-| PUT | `/api/pedidos/:id/estado` | Cambiar el estado de un pedido | Admin |
+| POST | `/api/pedidos` | Crear pedido | Cliente |
+| GET | `/api/pedidos/mios` | Consultar mis pedidos | Cliente |
+| GET | `/api/pedidos` | Listar pedidos | Admin |
+| PUT | `/api/pedidos/:id/estado` | Cambiar estado | Admin |
 
 ### Reseñas
 
 | Método | Ruta | Descripción | Acceso |
 |---|---|---|---|
-| GET | `/api/resenas/:productoId` | Ver reseñas de un producto | Público |
-| POST | `/api/resenas/:productoId` | Publicar una reseña | Cliente que compró el producto |
+| GET | `/api/resenas/:productoId` | Consultar reseñas | Público |
+| POST | `/api/resenas/:productoId` | Publicar reseña | Cliente que compró el producto |
 
-### Otros
+### Perfil
 
 | Método | Ruta | Descripción | Acceso |
 |---|---|---|---|
-| GET | `/api/perfil` | Datos del usuario autenticado | Cliente |
+| GET | `/api/perfil` | Consultar perfil del usuario | Cliente |
 
 ## Autores
 
