@@ -60,7 +60,7 @@ if (registerForm) {
 
         try {
             const respuesta = await fetch(
-                "http://localhost:3000/api/auth/registro",
+                "/api/auth/registro",
                 {
                     method: "POST",
 
@@ -113,7 +113,7 @@ if (loginForm) {
 
         try {
             const respuesta = await fetch(
-                "http://localhost:3000/api/auth/login",
+                "/api/auth/login",
                 {
                     method: "POST",
 
@@ -171,7 +171,7 @@ if (recuperarForm) {
         try {
 
             const respuesta = await fetch(
-                "http://localhost:3000/api/auth/recuperar",
+                "/api/auth/recuperar",
                 {
                     method: "POST",
 
@@ -334,7 +334,7 @@ if (restablecerForm) {
 
         try {
             const respuesta = await fetch(
-                "http://localhost:3000/api/auth/restablecer",
+                "/api/auth/restablecer",
                 {
                     method: "POST",
 
